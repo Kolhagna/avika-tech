@@ -1,0 +1,256 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/* ── Tailwind v4: Enable class-based dark mode ──────────── */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+  --color-primary-950: #172554;
+
+  /* Grey dark theme — NOT pure black */
+  --color-surface-50: #fafafa;
+  --color-surface-100: #f4f4f5;
+  --color-surface-200: #e4e4e7;
+  --color-surface-300: #d4d4d8;
+  --color-surface-400: #a1a1aa;
+  --color-surface-500: #71717a;
+  --color-surface-600: #52525b;
+  --color-surface-700: #3f3f46;
+  --color-surface-800: #2c2c33;
+  --color-surface-900: #1e1e24;
+  --color-surface-950: #18181b;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --animate-fade-in: fadeIn 0.5s ease-out;
+  --animate-fade-up: fadeUp 0.6s ease-out;
+
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes fadeUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* ── Base ──────────────────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+body {
+  @apply bg-white text-surface-900 antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.dark body {
+  @apply bg-surface-900 text-surface-200;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { @apply bg-surface-300 rounded-full; }
+.dark ::-webkit-scrollbar-thumb { @apply bg-surface-600 rounded-full; }
+
+/* ── Selection ─────────────────────────────────────────── */
+::selection { @apply bg-primary-500/20 text-primary-900; }
+.dark ::selection { @apply bg-primary-400/20 text-primary-100; }
+
+/* ── Glass ─────────────────────────────────────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+.dark .glass {
+  background: rgba(44, 44, 51, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ── Layout Utilities ──────────────────────────────────── */
+.container-custom {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+.section-padding {
+  @apply py-16 md:py-24;
+}
+
+/* ── Page top padding (accounts for top bar + navbar) ──── */
+.page-top {
+  @apply pt-32 lg:pt-36;
+}
+
+/* ── Gear Logo ─────────────────────────────────────────── */
+@keyframes gear-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes gear-spin-reverse {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+.gear-logo-wrapper {
+  position: relative;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.gear-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.gear-rotate {
+  animation: gear-spin 8s linear infinite;
+}
+
+.gear-rotate-reverse {
+  animation: gear-spin-reverse 12s linear infinite;
+}
+
+.gear-logo-wrapper:hover .gear-rotate {
+  animation-duration: 2s;
+}
+
+.gear-logo-wrapper:hover .gear-rotate-reverse {
+  animation-duration: 4s;
+}
+
+.gear-logo-img {
+  position: absolute;
+  top: 10%;
+  left: 10%;
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  object-fit: cover;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* ── TECH Glitch Effect ───────────────────────────────── */
+.tech-glitch-text {
+  position: relative;
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #00d4ff;
+  text-shadow:
+    0 0 6px rgba(0, 212, 255, 0.5),
+    0 0 20px rgba(0, 212, 255, 0.15);
+  animation: tech-pulse 3s ease-in-out infinite;
+}
+
+.dark .tech-glitch-text {
+  color: #00e5ff;
+  text-shadow:
+    0 0 8px rgba(0, 229, 255, 0.6),
+    0 0 25px rgba(0, 229, 255, 0.2);
+}
+
+/* Glitch overlay layers via pseudo-elements */
+.tech-glitch-text::before,
+.tech-glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.tech-glitch-text::before {
+  color: #ff00c8;
+  animation: glitch-layer-1 4s infinite;
+}
+
+.tech-glitch-text::after {
+  color: #00ffe5;
+  animation: glitch-layer-2 4s infinite;
+}
+
+/* Hover intensifies the glitch */
+.tech-glitch-text:hover::before,
+.tech-glitch-text:hover::after {
+  animation-duration: 0.5s;
+}
+
+.tech-glitch-text:hover {
+  animation: tech-pulse-fast 0.3s ease-in-out infinite;
+}
+
+@keyframes tech-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.92; }
+}
+
+@keyframes tech-pulse-fast {
+  0%, 100% { opacity: 1; transform: translateX(0); }
+  25% { opacity: 0.95; transform: translateX(-1px); }
+  75% { opacity: 0.95; transform: translateX(1px); }
+}
+
+@keyframes glitch-layer-1 {
+  0%, 88%, 92%, 100% {
+    opacity: 0;
+    transform: translate(0);
+    clip-path: none;
+  }
+  89% {
+    opacity: 0.8;
+    transform: translate(-2px, -1px);
+    clip-path: inset(20% 0 40% 0);
+  }
+  91% {
+    opacity: 0.8;
+    transform: translate(2px, 1px);
+    clip-path: inset(60% 0 10% 0);
+  }
+}
+
+@keyframes glitch-layer-2 {
+  0%, 93%, 97%, 100% {
+    opacity: 0;
+    transform: translate(0);
+    clip-path: none;
+  }
+  94% {
+    opacity: 0.7;
+    transform: translate(2px, 1px);
+    clip-path: inset(10% 0 60% 0);
+  }
+  96% {
+    opacity: 0.7;
+    transform: translate(-1px, -1px);
+    clip-path: inset(50% 0 20% 0);
+  }
+}
