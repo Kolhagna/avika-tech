@@ -64,7 +64,7 @@ export default function Navbar() {
                 {siteConfig.company.name}
               </span>
               <span className="tech-glitch-text" data-text="TECH">
-                TECH
+                Machines
               </span>
             </div>
           </Link>

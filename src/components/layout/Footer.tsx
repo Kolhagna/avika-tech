@@ -38,7 +38,7 @@ export default function Footer() {
                   {siteConfig.company.name}
                 </span>
                 <span className="text-primary-400 font-bold tracking-widest text-lg">
-                  TECH
+                  Machines
                 </span>
               </div>
             </Link>
