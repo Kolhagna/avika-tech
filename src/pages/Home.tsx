@@ -251,8 +251,8 @@ export default function Home() {
               <Link to="/contact">
                 <Button 
                   size="lg" 
-                  className="w-full sm:w-auto bg-white text-primary-700 hover:bg-surface-100 dark:bg-white dark:text-primary-900 dark:hover:bg-surface-100 font-bold"
-                  style={{ paddingLeft: '48px', paddingRight: '48px' }}
+                  className="w-full sm:w-auto font-bold border-0 transition-opacity hover:opacity-90"
+                  style={{ paddingLeft: '48px', paddingRight: '48px', backgroundColor: '#ffffff', color: '#1d4ed8' }}
                 >
                   Get a Quote
                 </Button>
