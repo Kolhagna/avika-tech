@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import { useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronRight, ChevronLeft, Grid3X3, Layers, Home as HomeIcon, Landmark, Palette, Cog } from 'lucide-react';

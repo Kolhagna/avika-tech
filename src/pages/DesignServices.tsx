@@ -100,7 +100,7 @@ export default function DesignServices() {
                     <div className="flex gap-3 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-100">
                       <Button 
                         size="sm" 
-                        variant="secondary" 
+                        variant="outline" 
                         className="flex-1 bg-white/20 hover:bg-white/30 text-white border-0 backdrop-blur-sm"
                         onClick={() => setSelectedImage(design.image)}
                       >
