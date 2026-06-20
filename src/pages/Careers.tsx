@@ -1,16 +1,18 @@
 import { motion } from 'framer-motion';
 import { MapPin, Clock, ChevronRight } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
-import SectionHeading from '../components/ui/SectionHeading';
+
 import { Button } from '../components/ui/Button';
+import PageHero from '../components/ui/PageHero';
 
 const Careers = () => {
   return (
-    <div className="page-top pb-16 min-h-screen bg-surface-50 dark:bg-surface-900">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <SectionHeading title="Join Our Team" subtitle="Build a career in advanced manufacturing, design, and CNC technology with AVIKA." />
-        </div>
+    <div className="pb-16 min-h-screen bg-surface-50 dark:bg-surface-900">
+      <PageHero 
+        title="Join Our Team" 
+        description="Build a career in advanced manufacturing, design, and CNC technology with AVIKA." 
+      />
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
 
         <div className="space-y-6">
           {siteConfig.careers.map((career, index) => (

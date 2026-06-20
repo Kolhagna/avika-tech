@@ -1,16 +1,18 @@
 import { motion } from 'framer-motion';
 import { MapPin, Phone, Mail, Clock, Send } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
-import SectionHeading from '../components/ui/SectionHeading';
+
 import { Button } from '../components/ui/Button';
+import PageHero from '../components/ui/PageHero';
 
 const Contact = () => {
   return (
-    <div className="page-top pb-16 min-h-screen bg-surface-50 dark:bg-surface-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <SectionHeading title="Contact Us" subtitle="Get in touch with AVIKA for inquiries, custom orders, or support." />
-        </div>
+    <div className="pb-16 min-h-screen bg-surface-50 dark:bg-surface-900">
+      <PageHero 
+        title="Contact Us" 
+        description="Get in touch with AVIKA for inquiries, custom orders, or support." 
+      />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Contact Information & Map */}

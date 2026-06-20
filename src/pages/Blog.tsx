@@ -1,16 +1,18 @@
 import { motion } from 'framer-motion';
 import { Calendar, Clock, ChevronRight } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
-import SectionHeading from '../components/ui/SectionHeading';
+
 import { Link } from 'react-router-dom';
+import PageHero from '../components/ui/PageHero';
 
 const Blog = () => {
   return (
-    <div className="page-top pb-16 min-h-screen bg-white dark:bg-surface-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <SectionHeading title="Knowledge Hub" subtitle="Insights, tutorials, and news from the world of CNC manufacturing and design." />
-        </div>
+    <div className="pb-16 min-h-screen bg-white dark:bg-surface-900">
+      <PageHero 
+        title="Knowledge Hub" 
+        description="Insights, tutorials, and news from the world of CNC manufacturing and design." 
+      />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {siteConfig.blogPosts.map((post, index) => (

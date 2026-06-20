@@ -1,18 +1,18 @@
 import { motion } from 'framer-motion';
 import { CheckCircle, Calendar, MapPin, Award, ArrowRight } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
-import SectionHeading from '../components/ui/SectionHeading';
+
 import { Button } from '../components/ui/Button';
+import PageHero from '../components/ui/PageHero';
 
 const Training = () => {
   return (
-    <div className="page-top pb-16 min-h-screen bg-surface-50 dark:bg-surface-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Header */}
-        <div className="text-center mb-16">
-          <SectionHeading title="CNC Training Programs" subtitle="Equip yourself with industry-relevant skills. Learn from experts on real industrial machines." />
-        </div>
+    <div className="pb-16 min-h-screen bg-surface-50 dark:bg-surface-900">
+      <PageHero 
+        title="CNC Training Programs" 
+        description="Equip yourself with industry-relevant skills. Learn from experts on real industrial machines." 
+      />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
 
         {/* Training Programs Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-20">

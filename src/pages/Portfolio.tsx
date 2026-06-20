@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { siteConfig } from '../data/siteConfig';
-import SectionHeading from '../components/ui/SectionHeading';
+
+import PageHero from '../components/ui/PageHero';
 
 const Portfolio = () => {
   const [filter, setFilter] = useState('All');
@@ -14,11 +15,12 @@ const Portfolio = () => {
     : siteConfig.portfolioProjects.filter(project => project.category === filter);
 
   return (
-    <div className="page-top pb-16 min-h-screen bg-surface-50 dark:bg-surface-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <SectionHeading title="Our Portfolio" subtitle="Explore some of our latest projects and installations across commercial and residential spaces." />
-        </div>
+    <div className="pb-16 min-h-screen bg-surface-50 dark:bg-surface-900">
+      <PageHero 
+        title="Our Portfolio" 
+        description="Explore some of our latest projects and installations across commercial and residential spaces." 
+      />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
 
         {/* Filters */}
         <div className="flex flex-wrap justify-center gap-4 mb-12">

@@ -1,15 +1,17 @@
 import { motion } from 'framer-motion';
 import { siteConfig } from '../data/siteConfig';
 import { Accordion } from '../components/ui/Accordion';
-import SectionHeading from '../components/ui/SectionHeading';
+
+import PageHero from '../components/ui/PageHero';
 
 const FAQ = () => {
   return (
-    <div className="page-top pb-16 min-h-screen bg-surface-50 dark:bg-surface-900">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <SectionHeading title="Frequently Asked Questions" subtitle="Find answers to common questions about our products, services, and training programs." />
-        </div>
+    <div className="pb-16 min-h-screen bg-surface-50 dark:bg-surface-900">
+      <PageHero 
+        title="Frequently Asked Questions" 
+        description="Find answers to common questions about our products, services, and training programs." 
+      />
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
 
         <div className="space-y-12">
           {siteConfig.faqCategories.map((category, index) => (

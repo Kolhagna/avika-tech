@@ -1,6 +1,8 @@
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useEffect } from 'react';
 import { siteConfig } from '../data/siteConfig';
 import SectionHeading from '../components/ui/SectionHeading';
+import PageHero from '../components/ui/PageHero';
 import { CheckCircle2, Factory, Users, Target } from 'lucide-react';
 
 const timeline = [
@@ -25,127 +27,223 @@ const team = [
   { name: "Sneha Gupta", role: "Sales Director", image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=400&h=400" },
 ];
 
+const facilityImages = [
+  { url: "/images/cnc-machines.png", alt: "State of the art CNC machines" },
+  { url: "/images/parametric-carvings.png", alt: "Precision carvings being produced" },
+  { url: "/images/training.png", alt: "CNC Training Center" }
+];
+
 export default function About() {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentImageIndex((prev) => (prev + 1) % facilityImages.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const globalContainerStyle = {
+    maxWidth: '1400px',
+    marginLeft: 'auto',
+    marginRight: 'auto',
+    paddingLeft: '24px',
+    paddingRight: '24px'
+  };
+
+  const sectionStyle = {
+    paddingTop: '60px',
+    paddingBottom: '60px'
+  };
+
+  const headingContainerStyle = {
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    textAlign: 'center' as const,
+    marginBottom: '32px'
+  };
+
   return (
-    <div className="page-top">
-      {/* Hero Section */}
-      <section className="bg-surface-50 dark:bg-surface-900 py-20 border-b border-surface-200 dark:border-surface-800">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto text-center">
-            <motion.h1 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-4xl md:text-5xl lg:text-6xl font-bold text-surface-900 dark:text-white mb-6"
-            >
-              Our Story
-            </motion.h1>
-            <motion.p 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="text-lg md:text-xl text-surface-600 dark:text-surface-300 leading-relaxed"
-            >
-              {siteConfig.company.description}
-            </motion.p>
-          </div>
-        </div>
-      </section>
+    <div className="bg-white dark:bg-gray-950">
+      <PageHero 
+        title="Our Story" 
+        description={siteConfig.company.description}
+        backgroundImage="/images/cnc-machines.png"
+      />
 
-      {/* Values Section */}
-      <section className="py-20 bg-white dark:bg-gray-950">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading title="Our Core Values" centered />
+      {/* Core Values Section */}
+      <section className="bg-white dark:bg-gray-950 relative z-10" style={sectionStyle}>
+        <div style={globalContainerStyle}>
+          <div style={headingContainerStyle}>
+            <SectionHeading title="Our Core Values" centered hideLine className="!mb-0" />
+          </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px', alignItems: 'stretch' }}>
             {values.map((value, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                className="p-6 bg-surface-50 dark:bg-surface-900 rounded-2xl border border-surface-100 dark:border-surface-800 text-center"
-              >
-                <div className="w-16 h-16 mx-auto bg-primary-100 dark:bg-primary-900/30 rounded-full flex items-center justify-center mb-6">
-                  <value.icon className="w-8 h-8 text-primary-600 dark:text-primary-400" />
-                </div>
-                <h3 className="text-xl font-bold text-surface-900 dark:text-white mb-3">{value.title}</h3>
-                <p className="text-surface-600 dark:text-surface-400">{value.description}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Timeline Section */}
-      <section className="py-20 bg-surface-50 dark:bg-surface-900/50">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading title="Our Journey" centered />
-          
-          <div className="max-w-4xl mx-auto relative">
-            <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-blue-200 dark:bg-primary-900/50 hidden md:block"></div>
-            
-            {timeline.map((item, idx) => (
               <motion.div 
                 key={idx}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
-                className={`flex flex-col md:flex-row items-center justify-between mb-12 ${idx % 2 === 0 ? 'md:flex-row-reverse' : ''}`}
+                className="p-4 md:p-5 bg-surface-50 dark:bg-surface-900 rounded-2xl border border-surface-100 dark:border-surface-800 flex flex-col items-center h-full hover:shadow-lg transition-shadow duration-300 text-center"
               >
-                <div className="w-full md:w-5/12 mb-6 md:mb-0">
-                  <div className={`p-6 bg-white dark:bg-surface-800 rounded-2xl shadow-sm border border-surface-100 dark:border-surface-700 ${idx % 2 === 0 ? 'md:text-left' : 'md:text-right'}`}>
-                    <span className="text-primary-600 dark:text-primary-400 font-bold text-xl mb-2 block">{item.year}</span>
-                    <h3 className="text-xl font-bold text-surface-900 dark:text-white mb-3">{item.title}</h3>
-                    <p className="text-surface-600 dark:text-surface-300">{item.description}</p>
-                  </div>
+                <div className="w-14 h-14 mx-auto bg-primary-100 dark:bg-primary-900/30 rounded-xl flex items-center justify-center mb-4 shrink-0">
+                  <value.icon className="w-7 h-7 text-primary-600 dark:text-primary-400" />
                 </div>
-                <div className="hidden md:flex w-10 h-10 bg-primary-600 rounded-full border-4 border-white dark:border-surface-900 z-10 items-center justify-center">
-                  <div className="w-3 h-3 bg-white rounded-full"></div>
-                </div>
-                <div className="w-full md:w-5/12"></div>
+                <h3 className="text-xl font-bold text-surface-900 dark:text-white mb-2">{value.title}</h3>
+                <p className="text-surface-600 dark:text-surface-400 flex-grow text-base leading-relaxed">{value.description}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
+      {/* Journey Timeline Section */}
+      <section className="bg-surface-50 dark:bg-surface-900/50 relative z-10" style={sectionStyle}>
+        <div style={globalContainerStyle}>
+          <div style={headingContainerStyle}>
+            <SectionHeading title="Our Journey" centered hideLine className="!mb-0" />
+          </div>
+          
+          <div style={{ maxWidth: '1200px', margin: '0 auto', position: 'relative' }}>
+            {/* Center line */}
+            <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-0.5 bg-gradient-to-b from-primary-400 via-primary-600 to-primary-400 dark:from-primary-600 dark:via-primary-400 dark:to-primary-600 hidden md:block" />
+            
+            {timeline.map((item, idx) => {
+              const isEven = idx % 2 === 0;
+              return (
+                <div 
+                  key={idx} 
+                  className="flex flex-col md:flex-row items-center justify-center relative w-full"
+                  style={{ marginBottom: idx === timeline.length - 1 ? 0 : '40px' }}
+                >
+                  {/* Left Side Container */}
+                  <div className="hidden md:flex w-1/2 justify-end pr-[60px]">
+                    {isEven && (
+                      <motion.div 
+                        initial={{ opacity: 0, x: -30 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.5 }}
+                        style={{ maxWidth: '420px', width: '100%' }} 
+                        className="p-6 bg-white dark:bg-surface-800 rounded-2xl shadow-sm border border-surface-100 dark:border-surface-700 text-center hover:shadow-xl hover:border-primary-200 dark:hover:border-primary-800 hover:-translate-y-1 transition-all duration-300"
+                      >
+                        <span className="text-primary-600 dark:text-primary-400 font-bold text-lg mb-2 block">{item.year}</span>
+                        <h3 className="text-lg font-bold text-surface-900 dark:text-white mb-2">{item.title}</h3>
+                        <p className="text-surface-600 dark:text-surface-300 text-sm leading-relaxed">{item.description}</p>
+                      </motion.div>
+                    )}
+                  </div>
+
+                  {/* Mobile Card Container */}
+                  <div className="md:hidden w-full mb-6">
+                    <motion.div 
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      className="p-6 bg-white dark:bg-surface-800 rounded-2xl shadow-sm border border-surface-100 dark:border-surface-700 text-center hover:shadow-xl transition-all duration-300"
+                    >
+                      <span className="text-primary-600 dark:text-primary-400 font-bold text-lg mb-2 block">{item.year}</span>
+                      <h3 className="text-lg font-bold text-surface-900 dark:text-white mb-2">{item.title}</h3>
+                      <p className="text-surface-600 dark:text-surface-300 text-sm leading-relaxed">{item.description}</p>
+                    </motion.div>
+                  </div>
+
+                  {/* Center Node */}
+                  <motion.div 
+                    initial={{ scale: 0 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ type: 'spring', stiffness: 300, delay: 0.2 }}
+                    className="hidden md:flex absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-primary-600 rounded-full border-2 border-white dark:border-surface-900 z-10 items-center justify-center shadow-lg shadow-primary-500/30"
+                  >
+                    <div className="w-2 h-2 bg-white rounded-full" />
+                  </motion.div>
+
+                  {/* Right Side Container */}
+                  <div className="hidden md:flex w-1/2 justify-start pl-[60px]">
+                    {!isEven && (
+                      <motion.div 
+                        initial={{ opacity: 0, x: 30 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.5 }}
+                        style={{ maxWidth: '420px', width: '100%' }} 
+                        className="p-6 bg-white dark:bg-surface-800 rounded-2xl shadow-sm border border-surface-100 dark:border-surface-700 text-center hover:shadow-xl hover:border-primary-200 dark:hover:border-primary-800 hover:-translate-y-1 transition-all duration-300"
+                      >
+                        <span className="text-primary-600 dark:text-primary-400 font-bold text-lg mb-2 block">{item.year}</span>
+                        <h3 className="text-lg font-bold text-surface-900 dark:text-white mb-2">{item.title}</h3>
+                        <p className="text-surface-600 dark:text-surface-300 text-sm leading-relaxed">{item.description}</p>
+                      </motion.div>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* Facility Section */}
-      <section className="py-20 bg-white dark:bg-gray-950">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row items-center gap-12">
+      <section className="bg-white dark:bg-gray-950" style={sectionStyle}>
+        <div style={globalContainerStyle}>
+          <div className="flex flex-col lg:flex-row items-stretch gap-12 lg:gap-20">
             <motion.div 
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               className="lg:w-1/2"
             >
-              <SectionHeading title="State-of-the-Art Facility" />
-              <p className="text-surface-600 dark:text-surface-300 text-lg mb-6 leading-relaxed">
-                Located near Kamre Ashram in Ranchi, our manufacturing facility spans over 10,000 square feet, equipped with the latest industrial CNC routers, laser cutters, and 3D printing technology.
-              </p>
-              <p className="text-surface-600 dark:text-surface-300 text-lg mb-8 leading-relaxed">
-                We maintain a pristine environment that ensures the highest quality finishes for our wood, MDF, acrylic, and HDHMR products. Our dedicated assembly area allows us to piece together large-scale architectural projects before they ever leave our doors.
-              </p>
-              <ul className="space-y-4">
-                {['Multiple 8x4 Industrial CNC Routers', 'Dedicated Paint & Finish Booth', 'CAD/CAM Design Studio', 'Client Consultation Lounge'].map((feature, i) => (
-                  <li key={i} className="flex items-center text-surface-700 dark:text-surface-200 font-medium">
-                    <CheckCircle2 className="w-5 h-5 text-primary-600 dark:text-primary-400 mr-3" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
+              <SectionHeading title="State-of-the-Art Facility" hideLine className="!mb-0" />
+              <div style={{ marginTop: '24px' }}>
+                <p className="text-surface-600 dark:text-surface-300 text-lg leading-relaxed" style={{ marginBottom: '16px' }}>
+                  Located near Kamre Ashram in Ranchi, our manufacturing facility spans over 10,000 square feet, equipped with the latest industrial CNC routers, laser cutters, and 3D printing technology.
+                </p>
+                <p className="text-surface-600 dark:text-surface-300 text-lg leading-relaxed" style={{ marginBottom: '32px' }}>
+                  We maintain a pristine environment that ensures the highest quality finishes for our wood, MDF, acrylic, and HDHMR products. Our dedicated assembly area allows us to piece together large-scale architectural projects before they ever leave our doors.
+                </p>
+                <ul className="space-y-4">
+                  {['Multiple 8x4 Industrial CNC Routers', 'Dedicated Paint & Finish Booth', 'CAD/CAM Design Studio', 'Client Consultation Lounge'].map((feature, i) => (
+                    <li key={i} className="flex items-center text-surface-700 dark:text-surface-200 font-medium text-lg">
+                      <CheckCircle2 className="w-6 h-6 text-primary-600 dark:text-primary-400 mr-4 shrink-0" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </motion.div>
             <motion.div 
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="lg:w-1/2"
+              className="lg:w-1/2 w-full relative min-h-[400px] lg:min-h-full rounded-2xl overflow-hidden shadow-2xl"
             >
-              <div className="grid grid-cols-2 gap-4">
-                <img src="/images/portfolio/machine-install.jpg" alt="Facility 1" className="rounded-2xl h-64 w-full object-cover" onError={(e) => { (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1565439390116-249cb2e0ce67?auto=format&fit=crop&q=80&w=800'; }} />
-                <img src="/images/portfolio/training-batch.jpg" alt="Facility 2" className="rounded-2xl h-64 w-full object-cover mt-8" onError={(e) => { (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=800'; }} />
+              <AnimatePresence mode="wait">
+                <motion.img 
+                  key={currentImageIndex}
+                  src={facilityImages[currentImageIndex].url}
+                  alt={facilityImages[currentImageIndex].alt}
+                  initial={{ opacity: 0, scale: 1.05 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.8 }}
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+              </AnimatePresence>
+              
+              {/* Pagination Dots */}
+              <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex space-x-2 z-10">
+                {facilityImages.map((_, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => setCurrentImageIndex(idx)}
+                    className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
+                      idx === currentImageIndex ? 'bg-primary-500 w-8' : 'bg-white/60 hover:bg-white/90'
+                    }`}
+                  />
+                ))}
               </div>
             </motion.div>
           </div>
@@ -153,9 +251,11 @@ export default function About() {
       </section>
 
       {/* Team Section */}
-      <section className="py-20 bg-surface-50 dark:bg-surface-900/50">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading title="Meet the Team" centered />
+      <section className="bg-surface-50 dark:bg-surface-900/50" style={sectionStyle}>
+        <div style={globalContainerStyle}>
+          <div style={headingContainerStyle}>
+            <SectionHeading title="Meet the Team" centered hideLine className="!mb-0" />
+          </div>
           
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {team.map((member, idx) => (
@@ -165,18 +265,18 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
-                className="bg-white dark:bg-surface-800 rounded-2xl overflow-hidden shadow-sm border border-surface-100 dark:border-surface-700 text-center group"
+                className="bg-white dark:bg-surface-800 rounded-2xl overflow-hidden shadow-sm border border-surface-100 dark:border-surface-700 text-center group flex flex-col h-full"
               >
-                <div className="h-64 overflow-hidden">
+                <div className="h-64 overflow-hidden shrink-0">
                   <img 
                     src={member.image} 
                     alt={member.name} 
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" 
                   />
                 </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-bold text-surface-900 dark:text-white mb-1">{member.name}</h3>
-                  <p className="text-primary-600 dark:text-primary-400 font-medium">{member.role}</p>
+                <div className="p-8 flex-grow flex flex-col justify-center">
+                  <h3 className="text-2xl font-bold text-surface-900 dark:text-white mb-2">{member.name}</h3>
+                  <p className="text-primary-600 dark:text-primary-400 font-medium text-lg">{member.role}</p>
                 </div>
               </motion.div>
             ))}

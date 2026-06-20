@@ -5,6 +5,7 @@ import { Filter, X, ChevronRight } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
 import { Button } from '../components/ui/Button';
 import SectionHeading from '../components/ui/SectionHeading';
+import PageHero from '../components/ui/PageHero';
 
 const categories = [
   { id: 'all', label: 'All Products' },
@@ -28,16 +29,11 @@ export default function Products() {
   }, [activeCategory]);
 
   return (
-    <div className="page-top pb-20 bg-surface-50 dark:bg-surface-900 min-h-screen">
-      {/* Header */}
-      <div className="bg-white dark:bg-gray-950 border-b border-surface-200 dark:border-surface-800 py-12">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading title="Our Products" subtitle="Explore our range" />
-          <p className="text-lg text-surface-600 dark:text-surface-300 max-w-3xl">
-            Browse through our extensive collection of premium CNC-crafted products and industrial machinery. Filter by category to find exactly what you're looking for.
-          </p>
-        </div>
-      </div>
+    <div className="pb-20 bg-surface-50 dark:bg-surface-900 min-h-screen">
+      <PageHero 
+        title="Our Products"
+        description="Browse through our extensive collection of premium CNC-crafted products and industrial machinery. Filter by category to find exactly what you're looking for."
+      />
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="flex flex-col lg:flex-row gap-8">
