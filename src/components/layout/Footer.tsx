@@ -26,9 +26,9 @@ export default function Footer() {
     <footer className="bg-surface-900 dark:bg-surface-950 text-surface-400">
       <div 
         className="container-custom"
-        style={{ paddingTop: '64px', paddingBottom: '80px' }}
+        style={{ paddingTop: '80px', paddingBottom: '80px' }}
       >
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16">
           {/* Brand */}
           <div>
             <Link to="/" className="flex items-center gap-3 shrink-0 mb-4">

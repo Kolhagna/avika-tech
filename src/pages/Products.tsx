@@ -33,13 +33,14 @@ export default function Products() {
       <PageHero 
         title="Our Products"
         description="Browse through our extensive collection of premium CNC-crafted products and industrial machinery. Filter by category to find exactly what you're looking for."
+        backgroundImage="/hero_bg_cnc.png"
       />
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="flex flex-col lg:flex-row gap-8">
+        <div className="flex flex-col md:flex-row gap-6 md:gap-8">
           
           {/* Mobile Filters Toggle */}
-          <div className="lg:hidden">
+          <div className="md:hidden">
             <Button 
               variant="outline" 
               className="w-full flex items-center justify-between"
@@ -55,12 +56,12 @@ export default function Products() {
 
           {/* Sidebar / Filters */}
           <AnimatePresence>
-            {(isMobileFiltersOpen || typeof window !== 'undefined' && window.innerWidth >= 1024) && (
+            {(isMobileFiltersOpen || typeof window !== 'undefined' && window.innerWidth >= 768) && (
               <motion.div
                 initial={{ height: 0, opacity: 0 }}
                 animate={{ height: 'auto', opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
-                className="lg:w-1/4 lg:flex-shrink-0 lg:block overflow-hidden lg:overflow-visible"
+                className="md:w-[220px] lg:w-[240px] flex-shrink-0 md:block overflow-hidden md:overflow-visible"
               >
                 <div className="bg-white dark:bg-surface-800 rounded-2xl p-6 border border-surface-100 dark:border-surface-700 sticky top-28 shadow-sm">
                   <h3 className="text-lg font-bold text-surface-900 dark:text-white mb-6 border-b border-surface-100 dark:border-surface-700 pb-4">Categories</h3>
@@ -92,7 +93,7 @@ export default function Products() {
           </AnimatePresence>
 
           {/* Product Grid */}
-          <div className="lg:w-3/4">
+          <div className="flex-1">
             <div className="mb-6 flex items-center justify-between">
               <h2 className="text-2xl font-bold text-surface-900 dark:text-white">
                 {categories.find(c => c.id === activeCategory)?.label || 'All Products'}
