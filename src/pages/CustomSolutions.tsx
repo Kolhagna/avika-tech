@@ -92,7 +92,7 @@ export default function CustomSolutions() {
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-surface-900 dark:text-white tracking-tight">
               Our Process
             </h2>
-            <div className="h-1 w-20 bg-primary-500 rounded-full" style={{ marginTop: '24px' }} />
+
           </motion.div>
 
           {/* Process cards grid */}

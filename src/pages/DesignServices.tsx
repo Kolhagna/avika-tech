@@ -5,6 +5,7 @@ import { siteConfig } from '../data/siteConfig';
 
 import PageHero from '../components/ui/PageHero';
 import { Button } from '../components/ui/Button';
+import EndlessImageSlider from '../components/ui/EndlessImageSlider';
 
 // Mock design gallery data
 const designGallery = [
@@ -25,6 +26,51 @@ export default function DesignServices() {
   const filteredDesigns = activeFilter === 'all' 
     ? designGallery 
     : designGallery.filter(design => design.category === activeFilter);
+
+  const renderDesignCard = (design: typeof designGallery[0]) => (
+    <div
+      key={design.id}
+      className="group relative bg-white dark:bg-surface-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-surface-100 dark:border-surface-700 aspect-square w-[280px] h-[280px] sm:w-[320px] sm:h-[320px]"
+    >
+      <img 
+        src={design.image} 
+        alt={design.title} 
+        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+        onError={(e) => {
+          (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&q=80&w=800'; 
+        }}
+      />
+      
+      {/* Hover Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-t from-surface-900/90 via-gray-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+        <h3 className="text-white font-bold text-lg mb-1 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+          {design.title}
+        </h3>
+        <p className="text-primary-300 text-sm mb-4 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">
+          {siteConfig.designCategories.find(c => c.id === design.category)?.label}
+        </p>
+        
+        <div className="flex gap-3 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-100">
+          <Button 
+            size="sm" 
+            variant="outline" 
+            className="flex-1 bg-white/20 hover:bg-white/30 text-white border-0 backdrop-blur-sm"
+            onClick={() => setSelectedImage(design.image)}
+          >
+            <Maximize2 className="w-4 h-4 mr-2" />
+            Preview
+          </Button>
+          <Button 
+            size="sm" 
+            className="flex-1 bg-primary-600 hover:bg-primary-700 text-white border-0"
+          >
+            <Download className="w-4 h-4 mr-2" />
+            Request
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
 
   return (
     <div className="pb-20 bg-surface-50 dark:bg-surface-900 min-h-screen">
@@ -61,60 +107,34 @@ export default function DesignServices() {
           ))}
         </div>
 
-        {/* Gallery Grid */}
+        {/* Gallery Section */}
         {filteredDesigns.length > 0 ? (
-          <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            <AnimatePresence>
-              {filteredDesigns.map((design) => (
-                <motion.div
-                  layout
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ duration: 0.3 }}
-                  key={design.id}
-                  className="group relative bg-white dark:bg-surface-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-surface-100 dark:border-surface-700 aspect-square"
-                >
-                  <img 
-                    src={design.image} 
-                    alt={design.title} 
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&q=80&w=800'; 
-                    }}
-                  />
-                  
-                  {/* Hover Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-surface-900/90 via-gray-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
-                    <h3 className="text-white font-bold text-lg mb-1 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                      {design.title}
-                    </h3>
-                    <p className="text-primary-300 text-sm mb-4 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">
-                      {siteConfig.designCategories.find(c => c.id === design.category)?.label}
-                    </p>
-                    
-                    <div className="flex gap-3 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-100">
-                      <Button 
-                        size="sm" 
-                        variant="outline" 
-                        className="flex-1 bg-white/20 hover:bg-white/30 text-white border-0 backdrop-blur-sm"
-                        onClick={() => setSelectedImage(design.image)}
-                      >
-                        <Maximize2 className="w-4 h-4 mr-2" />
-                        Preview
-                      </Button>
-                      <Button 
-                        size="sm" 
-                        className="flex-1 bg-primary-600 hover:bg-primary-700 text-white border-0"
-                      >
-                        <Download className="w-4 h-4 mr-2" />
-                        Request
-                      </Button>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </AnimatePresence>
+          <motion.div layout className="w-full">
+            {activeFilter === 'all' && filteredDesigns.length >= 4 ? (
+              // Two rows for "All Designs" to show off the endless slide effect
+              <div className="flex flex-col gap-4">
+                <EndlessImageSlider 
+                  items={filteredDesigns.slice(0, Math.ceil(filteredDesigns.length / 2))} 
+                  direction="left"
+                  speed={25}
+                  renderItem={(design) => renderDesignCard(design)} 
+                />
+                <EndlessImageSlider 
+                  items={filteredDesigns.slice(Math.ceil(filteredDesigns.length / 2))} 
+                  direction="right"
+                  speed={25}
+                  renderItem={(design) => renderDesignCard(design)} 
+                />
+              </div>
+            ) : (
+              // Single row for categories
+              <EndlessImageSlider 
+                items={filteredDesigns} 
+                direction="left"
+                speed={20}
+                renderItem={(design) => renderDesignCard(design)} 
+              />
+            )}
           </motion.div>
         ) : (
           <div className="text-center py-20">

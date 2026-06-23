@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom';
 import { Filter, X, ChevronRight } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
 import { Button } from '../components/ui/Button';
-import SectionHeading from '../components/ui/SectionHeading';
+
 import PageHero from '../components/ui/PageHero';
 
 const categories = [
