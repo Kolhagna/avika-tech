@@ -77,6 +77,7 @@ export default function DesignServices() {
       <PageHero 
         title="Design Gallery"
         description="Explore our extensive library of CNC-ready designs. From traditional jali patterns to modern parametric art, we have thousands of designs ready to be crafted for your space."
+        backgroundImage="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=2000"
       />
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">

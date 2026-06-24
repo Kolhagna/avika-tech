@@ -38,11 +38,17 @@ export default function CustomSolutions() {
     <div className="page-top bg-surface-50 dark:bg-surface-900 min-h-screen">
       {/* ── Hero Section ─────────────────────────────────────── */}
       <section
-        className="relative overflow-hidden bg-primary-600 dark:bg-primary-900"
+        className="relative overflow-hidden"
         style={{ paddingTop: '80px', paddingBottom: '80px' }}
       >
-        {/* Subtle background pattern */}
-        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.06]" />
+        {/* Background Image Layer */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: "url('/images/hero-bg.png')" }}
+        />
+        
+        {/* Dark Overlay for readability */}
+        <div className="absolute inset-0 bg-surface-900/70 dark:bg-surface-900/80" />
 
         <div className="relative z-10 flex flex-col items-center justify-center text-center"
           style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px' }}
@@ -112,13 +118,6 @@ export default function CustomSolutions() {
                   className="relative flex flex-col items-center text-center group"
                   style={{ minHeight: '220px' }}
                 >
-                  {/* Step number — centered above the icon */}
-                  <div
-                    className="w-8 h-8 bg-primary-600 text-white rounded-full flex items-center justify-center font-bold text-sm shadow-lg"
-                    style={{ marginBottom: '12px' }}
-                  >
-                    {step.step}
-                  </div>
 
                   {/* Icon box */}
                   <div
